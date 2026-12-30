@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics - GestureLink</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --back: #171717; --side: #202020; --panel: #252525; --line: #3A3A3A; --text: #F5F5F5; --soft: #B8B8B8; --orange: #FF9100; color-scheme: dark; }
+  body { background: var(--back); color: var(--text); font: 15px/1.45 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+  header { background: var(--side); border-bottom: 1px solid var(--line); padding: 14px 28px; display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; }
+  main { max-width: 1040px; margin: auto; padding: 28px 28px 48px; }
+  h1 { font-size: 26px; font-weight: 600; } h2 { font-size: 17px; font-weight: 600; margin: 32px 0 12px; }
+  .soft { color: var(--soft); margin-top: 4px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 22px; }
+  dl div { padding: 16px 20px; box-shadow: 0 0 0 1px var(--line); }
+  dt { color: var(--soft); } dd { font-size: 30px; line-height: 1.25; font-weight: 600; }
+  .graph { background: var(--back); padding: 14px; } img { display: block; width: 100%; height: auto; }
+  .tables { display: grid; grid-template-columns: 2fr 1fr; gap: 0 28px; align-items: start; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 18px; text-align: right; } td { border-top: 1px solid #303030; }
+  th { background: var(--side); color: var(--soft); font-size: 13px; font-weight: 600; }
+  th:first-child, td:first-child { text-align: left; } td:first-child { font-weight: 600; }
+  .empty { padding: 52px 20px; margin-top: 22px; text-align: center; color: var(--soft); } .empty b { color: var(--text); }
+  @media (max-width: 720px) { .tables { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 26l3-9 9-3M12 17L10 7M21 14l3-9" fill="none" stroke="#FF9100" stroke-width="2" stroke-linecap="round"/><g fill="#FF9100"><circle cx="9" cy="26" r="2.6"/><circle cx="12" cy="17" r="2.6"/><circle cx="21" cy="14" r="2.6"/><circle cx="10" cy="7" r="2.6"/><circle cx="24" cy="5" r="2.6"/></g></svg>
+  GestureLink
+</header>
+<main>
+  <h1>Statistics</h1>
+  <p class="soft">Read from data/gestures.csv. Refresh this page to see new records.</p>
+  {% if total %}
+  <dl class="panel"><div><dt>Total recognized gestures</dt><dd>{{ total }}</dd></div><div><dt>Different gestures</dt><dd>{{ unique|length }}</dd></div><div><dt>Average per gesture</dt><dd>{{ average }}</dd></div></dl>
+  {% if graph %}<h2>Graphs</h2>
+  <div class="panel graph"><img src="data:image/png;base64,{{ graph }}" alt="Bar charts of gesture usage and mode usage. The tables below show the same numbers."></div>{% endif %}
+  <div class="tables">
+    <section><h2>Gesture summary</h2>
+      <table class="panel"><tr><th>Gesture</th><th>Records</th><th>Share</th></tr>{% for row in rows %}<tr><td>{{ row.0 }}</td><td>{{ row.1 }}</td><td>{{ row.2 }}%</td></tr>{% endfor %}</table></section>
+    <section><h2>Modes</h2>
+      <table class="panel"><tr><th>Mode</th><th>Records</th></tr>{% for mode, count in modes.items %}<tr><td>{{ mode }}</td><td>{{ count }}</td></tr>{% endfor %}</table></section>
+  </div>
+  {% else %}
+  <p class="panel empty"><b>There are no gesture records yet.</b><br>Run python main.py, use some gestures and refresh this page.</p>
+  {% endif %}
+</main>
+</body>
+</html>

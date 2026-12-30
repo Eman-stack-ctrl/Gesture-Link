@@ -1,0 +1,10 @@
+{
+    "mode": "Mouse",
+    "camera": "Built-in",
+    "builtin_camera": 0,
+    "external_camera": 1,
+    "hold_frames": 3,
+    "cooldown": 0.5,
+    "smoothing": 3,
+    "scroll_amount": 480
+}
